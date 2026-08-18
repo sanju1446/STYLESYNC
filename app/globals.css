@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory-50 text-ink-900 antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    @apply bg-charcoal-950 text-ivory-100;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: rgba(201, 168, 104, 0.35);
+  }
+
+  /* Visible keyboard focus everywhere */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #c9a868;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .surface {
+    @apply bg-white border border-ivory-200 rounded-xl2 shadow-card;
+  }
+  .dark .surface {
+    @apply bg-charcoal-900 border-charcoal-700;
+  }
+
+  .surface-raised {
+    @apply bg-white border border-ivory-200 rounded-xl2;
+  }
+  .dark .surface-raised {
+    @apply bg-charcoal-800 border-charcoal-600;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium text-charcoal-950 bg-brass-400 hover:bg-brass-300 transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium border border-ink-900/15 text-ink-900 hover:border-brass-500 transition-colors duration-200;
+  }
+  .dark .btn-secondary {
+    @apply border-ivory-100/15 text-ivory-100 hover:border-brass-400;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-ink-900/15 bg-transparent px-4 py-3 text-sm placeholder:text-ink-600/60 focus:border-brass-500 transition-colors;
+  }
+  .dark .input-field {
+    @apply border-ivory-100/15 placeholder:text-ivory-100/40 focus:border-brass-400;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-ivory-200 rounded-lg;
+    background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    background-size: 400px 100%;
+    background-repeat: no-repeat;
+  }
+  .dark .skeleton {
+    @apply bg-charcoal-700;
+    background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  }
+}
